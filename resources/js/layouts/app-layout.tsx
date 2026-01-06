@@ -1,6 +1,7 @@
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, usePage } from '@inertiajs/react';
+import { CircleCheck, CircleX } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { toast } from 'sonner';
 
@@ -20,13 +21,17 @@ export default function ({
 
     useEffect(() => {
         if (success) {
-            toast.success(success);
+            toast.success(success, {
+                icon: <CircleCheck color="green" size={14} />,
+            });
         }
 
         if (errors && Object.keys(errors).length > 0) {
             Object.values(errors).forEach((errorMessages) => {
                 errorMessages.forEach((message) => {
-                    toast.error(message);
+                    toast.error(message, {
+                        icon: <CircleX color="red" size={14} />,
+                    });
                 });
             });
         }
