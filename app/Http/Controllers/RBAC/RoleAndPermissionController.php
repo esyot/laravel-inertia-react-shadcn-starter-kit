@@ -55,10 +55,10 @@ class RoleAndPermissionController extends Controller
 
     public function updateUserRoles(User $user, Request $request){
 
-      $user->update($request->all());
+        $user->update($request->all());
 
         $user->syncRoles($request->roles ?? []);
 
-        return to_route('rbac.user_roles')->with('success', 'User roles updated successfully.');
+        return to_route('rbac.user_roles')->with('success', "$user->name's roles updated successfully.");
     }
 }
