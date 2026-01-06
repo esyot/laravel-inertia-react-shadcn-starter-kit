@@ -12,12 +12,15 @@ export interface BreadcrumbItem {
 
 export interface NavGroup {
     title: string;
-    items: NavItem[];
+    items?: NavItem[];
+    href?: Nullable<InertiaLinkProps['href']>;
+    icon?: LucideIcon | null;
 }
 
 export interface NavItem {
     title: string;
-    href: NonNullable<InertiaLinkProps['href']>;
+    items?: NavItem[];
+    href?: Nullable<InertiaLinkProps['href']>;
     icon?: LucideIcon | null;
     isActive?: boolean;
 }

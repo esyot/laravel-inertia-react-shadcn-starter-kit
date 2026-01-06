@@ -22,9 +22,10 @@ export default function AppLogo() {
                     variant="outline"
                     size="icon"
                     className="cursor-pointer rounded-full"
-                    onClick={() =>
-                        updateAppearance(isDarkMode ? 'light' : 'dark')
-                    }
+                    onClick={(e) => {
+                        e.preventDefault();
+                        updateAppearance(isDarkMode ? 'light' : 'dark');
+                    }}
                 >
                     {isDarkMode ? (
                         <LightbulbOff size={12} className="text-gray-400" />

@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Http\Controllers\RBAC;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class RoleAndPermissionController extends Controller
+{
+    public function roles(){
+
+        return inertia('rbac/roles', [
+            'roles' => Inertia::defer(
+
+                function () {
+                  return Role::with('permissions')->get();
+                }
+            ),
+            'permissions' => Inertia::defer(
+                
+                function () {
+                    $permissions = Permission::all();
+                    
+                    return $permissions;
+                }
+            ),
+        ]);
+    }
+
+
+    public function userRoles(){
+
+        return inertia('rbac/user-roles', [
+            'users' => Inertia::defer(
+
+                function () {
+
+                    $users = User::with('roles.permissions')->paginate(10);
+                    return $users;
+                }
+            ),
+
+            'roles' => Inertia::defer(
+
+                function () {
+                  return Role::with('permissions')->get();
+                }
+            ),
+        ]);
+    }
+
+    public function updateUserRoles(User $user, Request $request){
+
+      $user->update($request->all());
+
+        $user->syncRoles($request->roles ?? []);
+
+        return to_route('rbac.user_roles')->with('success', 'User roles updated successfully.');
+    }
+}
