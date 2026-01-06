@@ -18,7 +18,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { useState } from 'react';
+import { MouseEvent, useState } from 'react';
 
 interface UserRolesProps {
     users: PaginatedData & { data: User[] };
@@ -47,6 +47,16 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
                     setIsOpen(false);
                 },
             },
+        );
+    };
+
+    const handleSelectUser = (e: MouseEvent, user: User) => {
+        e.stopPropagation();
+        setIsOpen(true);
+        setSelectedUser(user);
+        userHasRolesForm.setData(
+            'roles',
+            user.roles.map((role) => role.id),
         );
     };
 
@@ -84,6 +94,7 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
                                                       .roles,
                                                   role.id,
                                               ];
+
                                     userHasRolesForm.setData('roles', roles);
                                 }}
                                 className="mr-2"
@@ -128,7 +139,7 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
                                         value={user.id.toString()}
                                         key={index}
                                     >
-                                        <AccordionTrigger>
+                                        <AccordionTrigger className="hover:no-underline">
                                             <>
                                                 <div className="flex items-center justify-between gap-2">
                                                     <Avatar>
@@ -153,17 +164,16 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
 
                                                     <Button
                                                         onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            setIsOpen(true);
-                                                            setSelectedUser(
+                                                            handleSelectUser(
+                                                                e,
                                                                 user,
                                                             );
                                                         }}
-                                                        className="ml-auto"
-                                                        variant="ghost"
-                                                        size="sm"
+                                                        className="ml-auto h-7 w-7 cursor-pointer text-yellow-500"
+                                                        variant="outline"
+                                                        size="icon"
                                                     >
-                                                        <Pencil size={12} />
+                                                        <Pencil className="h-4 w-4" />
                                                     </Button>
                                                 </div>
                                             </>
