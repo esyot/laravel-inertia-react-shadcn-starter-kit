@@ -32,14 +32,19 @@ class RoleAndPermissionController extends Controller
     }
 
 
-    public function userRoles(){
+    public function userRoles(Request $request){
 
         return inertia('rbac/user-roles', [
             'users' => Inertia::defer(
 
-                function () {
+                function () use ($request) {
 
-                    $users = User::with('roles.permissions')->paginate(10);
+                    $users = User::with('roles.permissions')
+                    ->when($request->search, function ($query, $search) {
+                        $query->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($search) . '%'])
+                              ->orWhereRaw('LOWER(email) LIKE ?', ['%' . strtolower($search) . '%']);
+                    })
+                    ->paginate(10);
                     return $users;
                 }
             ),

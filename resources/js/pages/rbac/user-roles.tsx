@@ -7,9 +7,10 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
-import { useForm, WhenVisible } from '@inertiajs/react';
-import { Pencil } from 'lucide-react';
+import { router, useForm, WhenVisible } from '@inertiajs/react';
+import { Pencil, Search } from 'lucide-react';
 
+import Input from '@/components/composables/input';
 import {
     Dialog,
     DialogContent,
@@ -18,14 +19,15 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { MouseEvent, useState } from 'react';
+import { MouseEvent, useCallback, useEffect, useState } from 'react';
 
 interface UserRolesProps {
+    search?: string;
     users: PaginatedData & { data: User[] };
     roles: Role[];
 }
 
-export default function UserRoles({ users, roles }: UserRolesProps) {
+export default function UserRoles({ search, users, roles }: UserRolesProps) {
     const breadcrumbs = [
         { title: 'RBAC', href: '#' },
         { title: 'User Roles', href: '/rbac/user-roles' },
@@ -60,8 +62,38 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
         );
     };
 
+    const [searchInput, setSearch] = useState<string>('');
+
+    const debouncedSearch = useCallback((searchTerm: string) => {
+        const query: { search?: string } = {
+            search: searchTerm,
+        };
+
+        router.get('/rbac/user-roles', query, {
+            preserveState: true,
+            preserveScroll: true,
+        });
+    }, []);
+
+    useEffect(() => {
+        const timeoutId = setTimeout(() => {
+            debouncedSearch(searchInput);
+        }, 1000);
+
+        return () => clearTimeout(timeoutId);
+    }, [searchInput, debouncedSearch, search]);
+
     return (
         <AppLayout title="User Roles Management" breadcrumbs={breadcrumbs}>
+            <section className="flex p-4">
+                <Input
+                    value={searchInput}
+                    onChange={(e) => setSearch(e.target.value.toString())}
+                    icon={<Search size={16} />}
+                    placeholder="Search users"
+                    className="w-full max-w-80 rounded-3xl sm:max-w-90"
+                />
+            </section>
             <Dialog open={isOpen} onOpenChange={setIsOpen}>
                 <DialogContent>
                     <DialogHeader>
@@ -122,18 +154,14 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
                 </DialogContent>
             </Dialog>
 
-            <div className="px-4">
+            <div className="mx-4 rounded border px-4">
                 <WhenVisible
                     data="userRoles"
                     fallback={<p>Loading user roles...</p>}
                 >
                     {users?.data?.length > 0 ? (
                         <>
-                            <Accordion
-                                type="single"
-                                collapsible
-                                defaultValue={users?.data[0]?.id.toString()}
-                            >
+                            <Accordion type="single" collapsible>
                                 {users?.data?.map((user, index) => (
                                     <AccordionItem
                                         value={user.id.toString()}
