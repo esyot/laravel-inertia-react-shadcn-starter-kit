@@ -16,6 +16,7 @@ import { type NavGroup, type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
 import { LayoutGrid, UserLock, UserPen, UserRoundCog } from 'lucide-react';
 import AppLogo from './app-logo';
+
 const mainNavItems: NavGroup[] = [
     {
         title: 'Dashboard',

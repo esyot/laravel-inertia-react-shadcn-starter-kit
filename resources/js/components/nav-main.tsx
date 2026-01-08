@@ -1,6 +1,5 @@
 import {
     SidebarGroup,
-    SidebarGroupLabel,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
@@ -79,7 +78,7 @@ function NavItemNode({ item }: { item: NavItem }) {
 export function NavMain({ items = [] }: { items: NavItem[] }) {
     return (
         <SidebarGroup className="px-2 py-0">
-            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            {/* <SidebarGroupLabel></SidebarGroupLabel> */}
             <SidebarMenu>
                 {items.map((item) => (
                     <NavItemNode key={item.title} item={item} />
