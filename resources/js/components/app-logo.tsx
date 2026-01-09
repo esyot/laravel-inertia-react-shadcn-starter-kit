@@ -21,7 +21,7 @@ export default function AppLogo() {
                 <Button
                     variant="outline"
                     size="icon"
-                    className="cursor-pointer rounded-full"
+                    className="scale-90 cursor-pointer rounded-full"
                     onClick={(e) => {
                         e.preventDefault();
                         updateAppearance(isDarkMode ? 'light' : 'dark');
