@@ -19,6 +19,7 @@ declare global {
             } | null;
         };
         sidebarOpen: boolean;
+        search?: string;
     }
 
     type PaginatedData = {

@@ -10,11 +10,18 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { dashboard, users } from '@/routes';
 import { roles, user_roles } from '@/routes/rbac';
 import { type NavGroup, type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { LayoutGrid, UserLock, UserPen, UserRoundCog } from 'lucide-react';
+import {
+    Contact,
+    LayoutGrid,
+    UserLock,
+    UserPen,
+    UserRoundCog,
+    Users,
+} from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavGroup[] = [
@@ -37,6 +44,17 @@ const mainNavItems: NavGroup[] = [
                 title: 'User Roles',
                 href: user_roles(),
                 icon: UserPen,
+            },
+        ],
+    },
+    {
+        title: 'User Management',
+        icon: Users,
+        items: [
+            {
+                title: 'Users',
+                href: users(),
+                icon: Contact,
             },
         ],
     },

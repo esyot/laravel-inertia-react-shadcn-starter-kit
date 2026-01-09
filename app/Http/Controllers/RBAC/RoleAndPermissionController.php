@@ -55,6 +55,8 @@ class RoleAndPermissionController extends Controller
                   return Role::with('permissions')->get();
                 }
             ),
+
+            'search' => $request['search'] ?? '',
         ]);
     }
 
