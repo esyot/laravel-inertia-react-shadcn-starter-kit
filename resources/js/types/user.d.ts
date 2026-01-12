@@ -1,9 +1,9 @@
 declare global {
     interface User {
-        id: number;
+        id?: number;
         name: string;
         email: string;
-        roles: Role[];
+        roles?: Role[];
         avatar?: string;
     }
 }

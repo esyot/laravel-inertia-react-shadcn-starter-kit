@@ -18,11 +18,7 @@ export default function RBACIndex({ roles }: { roles: Role[] }) {
                 <WhenVisible data="roles" fallback={<p>Loading roles...</p>}>
                     {roles?.length > 0 ? (
                         <>
-                            <Accordion
-                                type="single"
-                                collapsible
-                                defaultValue={roles[0]?.id.toString()}
-                            >
+                            <Accordion type="single" collapsible>
                                 {roles?.map((role, index) => (
                                     <AccordionItem
                                         value={role.id.toString()}

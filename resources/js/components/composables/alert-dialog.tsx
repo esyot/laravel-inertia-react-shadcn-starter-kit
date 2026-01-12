@@ -19,27 +19,43 @@ type AlertDialogProps = {
     title: string;
     description: string;
     children?: React.ReactNode;
-    isOpen?: boolean;
-    setIsOpen?: (open: boolean) => void;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
     setRemarks?: (remarks: string) => void;
-    mode?: 'success' | 'danger' | 'warning' | 'info';
+    mode?: 'success' | 'danger' | 'warning' | 'info' | '';
 };
 
 const modeColors: Record<NonNullable<AlertDialogProps['mode']>, string> = {
+    '': '',
     success: 'text-green-600',
     danger: 'text-red-600',
     warning: 'text-yellow-600',
     info: 'text-blue-600',
 };
 
-export default function AlertDialog({ onConfirm, title, description, children, isOpen, setIsOpen, setRemarks, mode = 'info' }: AlertDialogProps) {
+export default function AlertDialog({
+    onConfirm,
+    title,
+    description,
+    children,
+    open,
+    onOpenChange,
+    setRemarks,
+    mode,
+}: AlertDialogProps) {
     return (
-        <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <AlertDialogTrigger asChild>{children && children}</AlertDialogTrigger>
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <AlertDialogTrigger asChild>
+                {children && children}
+            </AlertDialogTrigger>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle className={mode ? modeColors[mode] : ''}>{title}</AlertDialogTitle>
-                    <AlertDialogDescription>{description}</AlertDialogDescription>
+                    <AlertDialogTitle className={mode ? modeColors[mode] : ''}>
+                        {title}
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                        {description}
+                    </AlertDialogDescription>
                 </AlertDialogHeader>
 
                 {setRemarks && (
@@ -48,7 +64,9 @@ export default function AlertDialog({ onConfirm, title, description, children, i
                             type="textarea"
                             label="Remarks"
                             placeholder="Enter remarks here"
-                            onChange={(e) => setRemarks(e.target.value.toString())}
+                            onChange={(e) =>
+                                setRemarks(e.target.value.toString())
+                            }
                         />
                     </div>
                 )}

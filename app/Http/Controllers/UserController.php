@@ -24,4 +24,30 @@ class UserController extends Controller
             'search' => $request['search'] ?? '',
         ]);
     }
+
+    public function update(User $user, Request $request){
+
+        $request->validate(
+            [
+                'name' => 'required|string',
+                'email' => 'required|email|unique:users',
+            ]
+        );
+        $user->update([
+            'name' => $request['name'],
+            'email' => $request['email'],
+        ]);
+
+        if(!$user){
+
+            return back()->withErrors([
+                'error' => 'There was a problem updating the user!'
+            ]);
+        }
+
+        return redirect()->back()->with([
+            'success' => 'User updated successfully!'
+        ]);
+
+    }
 }

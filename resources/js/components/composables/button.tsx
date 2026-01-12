@@ -9,14 +9,34 @@ interface Props extends ComponentProps<'button'> {
     id?: string;
     name?: string;
     type?: 'button' | 'submit' | 'reset';
-    variant?: 'default' | 'link' | 'destructive' | 'outline' | 'secondary' | 'ghost' | null | undefined;
+    variant?:
+        | 'default'
+        | 'link'
+        | 'destructive'
+        | 'outline'
+        | 'secondary'
+        | 'ghost'
+        | null
+        | undefined;
     size?: 'default' | 'sm' | 'lg' | 'icon' | null | undefined;
     shape?: 'circle' | 'rounded' | 'square' | string;
-    mode?: 'success' | 'danger' | 'warning' | 'info';
+    mode?: 'success' | 'danger' | 'warning' | 'info' | '';
     tooltip?: string;
 }
 
-export default function Button({ id, name, size, variant = 'default', type = 'submit', children, shape, className, mode, tooltip, ...rest }: Props) {
+export default function Button({
+    id,
+    name,
+    size,
+    variant = 'default',
+    type = 'submit',
+    children,
+    shape,
+    className,
+    mode,
+    tooltip,
+    ...rest
+}: Props) {
     return (
         <Tooltip>
             <TooltipTrigger asChild>
