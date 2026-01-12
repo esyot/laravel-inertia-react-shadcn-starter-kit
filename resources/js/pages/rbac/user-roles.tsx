@@ -36,7 +36,10 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
 
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
     const userHasRolesForm = useForm({
-        roles: selectedUser?.roles.map((role) => role.id) || [],
+        roles:
+            (selectedUser?.roles &&
+                selectedUser?.roles.map((role) => role.id)) ||
+            [],
     });
 
     const handleUpdateUserRoles = () => {
@@ -56,6 +59,7 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
         e.stopPropagation();
         setIsOpen(true);
         setSelectedUser(user);
+        if (!user.roles) return;
         userHasRolesForm.setData(
             'roles',
             user.roles.map((role) => role.id),
@@ -162,17 +166,21 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
                                                     </div>
 
                                                     <Button
+                                                        asChild
                                                         onClick={(e) => {
                                                             handleSelectUser(
                                                                 e,
                                                                 user,
                                                             );
                                                         }}
-                                                        className="ml-auto h-7 w-7 cursor-pointer text-yellow-500"
+                                                        className="h-6 w-6 cursor-pointer p-1 text-yellow-500"
                                                         variant="outline"
                                                         size="icon"
                                                     >
-                                                        <Pencil className="h-4 w-4" />
+                                                        <Pencil
+                                                            size={12}
+                                                            className="h-4 w-4"
+                                                        />
                                                     </Button>
                                                 </div>
                                             </>
@@ -180,20 +188,23 @@ export default function UserRoles({ users, roles }: UserRolesProps) {
                                         <AccordionContent className="flex flex-col gap-4 text-balance">
                                             {
                                                 <ul className="list-disc pl-5">
-                                                    {user?.roles.map(
-                                                        (role, idx) => (
-                                                            <li key={idx}>
-                                                                {role.name}
-                                                            </li>
-                                                        ),
-                                                    )}
+                                                    {user.roles &&
+                                                        user?.roles.map(
+                                                            (role, idx) => (
+                                                                <li key={idx}>
+                                                                    {role.name}
+                                                                </li>
+                                                            ),
+                                                        )}
 
-                                                    {!user?.roles.length && (
-                                                        <li className="text-gray-500">
-                                                            No roles assigned to
-                                                            this user.
-                                                        </li>
-                                                    )}
+                                                    {user.roles &&
+                                                        !user?.roles.length && (
+                                                            <li className="text-gray-500">
+                                                                No roles
+                                                                assigned to this
+                                                                user.
+                                                            </li>
+                                                        )}
                                                 </ul>
                                             }
                                         </AccordionContent>

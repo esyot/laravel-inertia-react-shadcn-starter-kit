@@ -38,7 +38,7 @@ export default function Users({ users }: UserProps) {
     const [isOpenEditUser, setIsOpenEditUser] = useState(false);
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
-    const userForm = useForm<User>({
+    const userForm = useForm<UserForm>({
         name: '',
         email: '',
     });
